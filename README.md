@@ -13,7 +13,7 @@ modeling, visualization, and interaction. It provides optimized data
 structures for tables, graphs, and trees, a host of layout and visual encoding
 techniques, and support for animation, dynamic queries, integrated search, and
 database connectivity. Prefuse is written in Java, using the Java 2D graphics
-library, and is easily integrated into Java Swing applications or web applets.
+library, and is easily integrated into Java Swing applications.
 
 Prefuse is a creation of the UC Berkeley Visualization Lab <http://vis.berkeley.edu/>.
 Prefuse is licensed under the terms of a 
@@ -29,7 +29,7 @@ The toolkit distribution uses the following organization:
 + prefuse
 |-- build  Directory where compiled classes and jar files are placed
 |-- data   Various example data files used by the demo applications
-|-- demos  Demo applications and applets showing the toolkit in use
+|-- demos  Demo applications showing the toolkit in use
 |-- doc    Documentation. The Javadoc API files reside here once generated
 |-- lib    Third-party libraries useful with prefuse and their licenses
 |-- src    The source code for the prefuse toolkit
