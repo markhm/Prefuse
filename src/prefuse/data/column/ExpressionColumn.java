@@ -53,11 +53,14 @@ public class ExpressionColumn extends AbstractColumn {
         m_expr = expr;
         m_lstnr = new Listener();
         
-        init();
-        
+        // create the cache before init() registers the column listener, as
+        // another thread may change a referenced column right after that
         int nrows = m_table.getRowCount();
         m_cache = ColumnFactory.getColumn(getColumnType(), nrows);
         m_valid = new BitSet(nrows);
+        
+        init();
+        
         m_expr.addExpressionListener(m_lstnr);
     }
     

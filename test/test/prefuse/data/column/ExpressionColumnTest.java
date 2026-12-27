@@ -2,6 +2,9 @@ package test.prefuse.data.column;
 
 import junit.framework.TestCase;
 import prefuse.data.Table;
+import prefuse.data.column.Column;
+import prefuse.data.column.IntColumn;
+import prefuse.data.event.ColumnListener;
 import prefuse.data.expression.ArithmeticExpression;
 import prefuse.data.expression.ColumnExpression;
 import prefuse.data.expression.Expression;
@@ -24,6 +27,36 @@ public class ExpressionColumnTest extends TestCase implements TableTestData {
     protected void tearDown() throws Exception {
         super.tearDown();
         t = null;
+    }
+    
+    /**
+     * A referenced column may change as soon as the expression column listens
+     * to it, for instance from an Action running on the activity thread.
+     */
+    public void testReferencedColumnChangesDuringConstruction() {
+        final boolean[] changeOnListen = { false };
+        class ChangingColumn extends IntColumn {
+            ChangingColumn() { super(1); }
+            public void addColumnListener(ColumnListener listener) {
+                super.addColumnListener(listener);
+                if ( changeOnListen[0] ) setInt(42, 0);
+            }
+        }
+        class OpenTable extends Table {
+            void add(String name, Column col) { addColumn(name, col); }
+        }
+        
+        OpenTable table = new OpenTable();
+        table.addRow();
+        table.add("value", new ChangingColumn());
+        
+        changeOnListen[0] = true;
+        table.addColumn("derived", new ColumnExpression("value"));
+        changeOnListen[0] = false;
+        assertEquals(42, table.getInt(0, "derived"));
+        
+        table.setInt(0, "value", 7);
+        assertEquals(7, table.getInt(0, "derived"));
     }
     
     public void testDerivedColumn() {
