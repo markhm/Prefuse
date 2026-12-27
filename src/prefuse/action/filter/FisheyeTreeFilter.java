@@ -160,8 +160,10 @@ public class FisheyeTreeFilter extends GroupAction {
      * Visit a focus node.
      */
     private void visitFocus(NodeItem n, NodeItem c) {
+        // before the check, as n may have been visited from another focus
+        if ( c != null ) showParentEdge(c);
         if ( n.getDOI() <= -1 ) {
-            visit(n, c, 0, 0);
+            visit(n, 0, 0);
             if ( m_threshold < 0 )                 
                 visitDescendants(n, c);
             visitAncestors(n);
@@ -171,16 +173,19 @@ public class FisheyeTreeFilter extends GroupAction {
     /**
      * Visit a specific node and update its degree-of-interest.
      */
-    private void visit(NodeItem n, NodeItem c, int doi, int ldist) {
+    private void visit(NodeItem n, int doi, int ldist) {
         PrefuseLib.updateVisible(n, true);
         double localDOI = -ldist / Math.min(1000.0, m_divisor);
         n.setDOI(doi+localDOI);
-        
-        if ( c != null ) {
-            EdgeItem e = (EdgeItem)c.getParentEdge();
-            e.setDOI(c.getDOI());
-            PrefuseLib.updateVisible(e, true);
-        }
+    }
+    
+    /**
+     * Show the edge between a visited node and its parent.
+     */
+    private void showParentEdge(NodeItem n) {
+        EdgeItem e = (EdgeItem)n.getParentEdge();
+        e.setDOI(n.getDOI());
+        PrefuseLib.updateVisible(e, true);
     }
     
     /**
@@ -206,7 +211,8 @@ public class FisheyeTreeFilter extends GroupAction {
             if ( c == skip ) { continue; }             
             
             int doi = (int)(p.getDOI()-1);            
-            visit(c, c, doi, Math.abs(lidx-i));      
+            visit(c, doi, Math.abs(lidx-i));
+            showParentEdge(c);
             if ( doi > m_threshold )
                 visitDescendants(c, null);   
         }
