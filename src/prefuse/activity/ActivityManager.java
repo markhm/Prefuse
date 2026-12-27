@@ -380,7 +380,10 @@ public class ActivityManager extends Thread {
             } else {
                 // nothing to do, chill out until notified
                 try {
-                    synchronized (this) { wait(); }
+                    synchronized (this) {
+                        // an activity may have been added since the check above
+                        if ( m_run && m_activities.size() == 0 ) wait();
+                    }
                 } catch (InterruptedException e) { }
             }
         }
