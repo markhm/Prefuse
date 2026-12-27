@@ -421,9 +421,11 @@ public class Display extends JComponent {
      */
     public synchronized void setPredicate(Predicate p) {
         if ( p == null ) {
-            m_predicate.set(VisiblePredicate.TRUE);
+            // not the shared VisiblePredicate.TRUE: this display listens to its
+            // predicate, so the shared instance would keep it in memory
+            m_predicate.set(new VisiblePredicate());
         } else {
-            m_predicate.set(new Predicate[] {p, VisiblePredicate.TRUE});
+            m_predicate.set(new Predicate[] {p, new VisiblePredicate()});
         }
     }
     

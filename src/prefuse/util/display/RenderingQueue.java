@@ -122,6 +122,8 @@ public class RenderingQueue {
         }
         // now sort
         ArrayLib.sort(scores, items, scores_buf, items_buf, 0, size);
+        // the buffer is static, so do not let it keep the items in memory
+        Arrays.fill(items_buf, 0, size, null);
     }
     
 } // end of class RenderingQueue
