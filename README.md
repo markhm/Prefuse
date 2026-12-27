@@ -59,6 +59,9 @@ bundled with this distribution, and can be run using the `build.bat` script
 will compile the toolkit and demos into jar files, running `build.bat api`
 will generate the html API documentation for the toolkit in the doc directory.
 
+With Maven, `mvn install` tests the toolkit and makes it available to other
+projects on the same computer as `dk.mhm:prefuse`. It needs Java 25 or later.
+
 Alternatively, you can use the Eclipse integrated development environment
 (available for free at <http://ww.eclipse.org>) to load the source files, then
 Eclipse will compile the software for you. Within Eclipse, right-click the
